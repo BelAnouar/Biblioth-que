@@ -1,69 +1,50 @@
-# Bibliothèque Municipale - Système de Gestion Informatique
+# Municipal Library Management — Java
 
-## Description du projet
+A console-based Java application for managing a municipal library's document inventory and lending workflow.
 
-Ce projet consiste en une application console développée en Java 8 pour automatiser et gérer efficacement l'inventaire des livres et magazines, ainsi que les emprunts et retours au sein d'une bibliothèque municipale. L'application est structurée en plusieurs couches, suivant une architecture MVC, pour séparer les responsabilités et faciliter la maintenance du code.
+## Features
 
-## Fonctionnalités
+- Add books and magazines to the collection.
+- Borrow and return documents.
+- List the available documents.
+- Search for documents by title or another supported criterion.
 
-- **Ajouter un document** : Permet d'ajouter un livre ou un magazine à l'inventaire de la bibliothèque.
-- **Emprunter un document** : Gère l'emprunt d'un document par un utilisateur.
-- **Retourner un document** : Gère le retour d'un document emprunté.
-- **Afficher tous les documents** : Liste tous les documents présents dans la bibliothèque.
-- **Rechercher un document** : Recherche rapide d'un document par son titre ou autre critère.
+## Design
 
-## Structure de l'application
+The application separates responsibilities into presentation, business, and utility concerns:
 
-L'application est organisée en trois couches principales :
+- **Presentation:** `ConsoleUI` provides the interactive console menu.
+- **Domain model:** abstract `Document` with `Livre` and `Magazine` specializations.
+- **Library operations:** `Bibliotheque` manages the collection and lending operations.
+- **Utilities:** `DateUtils` handles date-related operations.
 
-1. **Couche de présentation** :
-    - **`ConsoleUI`** : Gère l'interface utilisateur en console. Elle présente un menu interactif permettant d'accéder aux différentes fonctionnalités de l'application.
+The documented implementation uses Java collections such as `ArrayList` and `HashMap` to manage and look up documents.
 
-2. **Couche métier** :
-    - **`Document`** (classe abstraite) : Classe de base représentant un document. Les classes `Livre` et `Magazine` en héritent.
-    - **`Livre`** : Représente un livre avec un attribut supplémentaire `isbn`.
-    - **`Magazine`** : Représente un magazine avec un attribut supplémentaire `numero`.
-    - **`Bibliotheque`** : Gère la collection de documents et les opérations associées (ajout, emprunt, retour, etc.).
+## Technology
 
-3. **Couche utilitaire** :
-    - **`DateUtils`** : Fournit des méthodes utilitaires pour la manipulation des dates.
+- Java
+- Maven
+- MySQL Connector/J
+- JSON library
+- JUnit 5
 
-## Contenu des classes principales
+The Maven configuration currently sets the compiler source and target to Java 22. Use a compatible JDK when building this version.
 
-### Classe abstraite `Document`
-- **Attributs** : `id`, `titre`, `auteur`, `datePublication`, `nombreDePages`
-- **Méthodes abstraites** :
-    - `emprunter()`
-    - `retourner()`
-    - `afficherDetails()`
+## Build
 
-### Classe `Livre`
-- **Attribut supplémentaire** : `isbn`
-- **Implémente les méthodes abstraites** de `Document`.
+Prerequisites: JDK 22 and Maven.
 
-### Classe `Magazine`
-- **Attribut supplémentaire** : `numero`
-- **Implémente les méthodes abstraites** de `Document`.
+```bash
+mvn clean package
+mvn test
+```
 
-## Spécifications techniques
+Run the application from the IDE or the configured main class in the source tree.
 
-- **Stockage des documents** : Utilisation d'`ArrayList<Document>` pour stocker les documents.
-- **Recherche rapide** : Implémentation avec `HashMap<String, Document>` pour une recherche efficace.
-- **Gestion des dates** : Intégration de la Java Time API.
-- **Programmation fonctionnelle** : Utilisation d'expressions lambda et des Stream API (en bonus).
+## Project Scope
 
-## Interface utilisateur
+This is an educational console application demonstrating object-oriented programming, inheritance, collections, and separation of concerns. It is not presented as a production library platform.
 
-L'application présente un menu interactif avec les options suivantes :
-## Lien Jira 
-Link : https://cinemy.atlassian.net/jira/software/projects/BIB/boards/5/backlog?assignee=unassigned%2C63f62561263233e653a9f4a1&epics=visible&atlOrigin=eyJpIjoiYmM1N2MwYzE3Mzg0NDFkNzgwMjFmYjE1YjQ5OTI2NmIiLCJwIjoiaiJ9
-```plaintext
-1. Ajouter un document
-2. Emprunter un document
-3. Retourner un document
-4. Afficher tous les documents
-5. Rechercher un document
-6. Quitter
+## Author
 
-Veuillez entrer votre choix (1-6) :
-
+**Anouar Belhassan** · [GitHub](https://github.com/BelAnouar) · [LinkedIn](https://www.linkedin.com/in/anouar-belhassan)
